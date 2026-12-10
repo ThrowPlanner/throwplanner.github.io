@@ -31,6 +31,8 @@ Afstanden er begrænset, så projektoren er inden for bagscenen.|The distance ha
 Passer ikke: # m og # m bredde – med denne optik skal afstanden være #–# m for # m bredde|Does not fit: # m and # m width – with this lens the distance must be #–# m for # m width|不適合：# m・幅 # m – このレンズでは幅 # m に #–# m の距離が必要
 Passer ikke: afstand # m – med denne optik skal afstanden være #–# m for # m bredde|Does not fit: distance # m – with this lens the distance must be #–# m for # m width|不適合：距離 # m – このレンズでは幅 # m に #–# m の距離が必要
 Passer ikke: bredde # m – med denne optik skal afstanden være #–# m for # m bredde|Does not fit: width # m – with this lens the distance must be #–# m for # m width|不適合：幅 # m – このレンズでは幅 # m に #–# m の距離が必要
+Passer ikke: afstand # m – med denne optik skal afstanden være # m for # m bredde|Does not fit: distance # m – with this lens the distance must be # m for # m width|不適合：距離 # m – このレンズでは幅 # m に # m の距離が必要
+Passer ikke: bredde # m – med denne optik skal afstanden være # m for # m bredde|Does not fit: width # m – with this lens the distance must be # m for # m width|不適合：幅 # m – このレンズでは幅 # m に # m の距離が必要
 Passer ikke: # m og # m bredde – med denne optik skal afstanden være # m for # m bredde|Does not fit: # m and # m width – with this lens the distance must be # m for # m width|不適合：# m・幅 # m – このレンズでは幅 # m に # m の距離が必要
 Passer: # m og # m bredde|Fits: # m and # m width|適合：# m・幅 # m
 Passer: afstand # m|Fits: distance # m|適合：距離 # m
@@ -581,6 +583,8 @@ Lås optik|Lock lens|レンズを固定
 Optik låst|Lens locked|レンズ固定中
 Lås optikken – så skifter appen den ikke automatisk|Lock the lens – so the app will not switch it automatically|レンズを固定 – アプリが自動で切り替えなくなります
 Optikken er låst – klik for at låse op|The lens is locked – click to unlock|レンズは固定されています – クリックで解除
+Fast optik – projektoren har kun denne optik. Flyttes projektoren uden for optikkens kast, ændres billedstørrelsen|Fixed lens – this projector has only this lens. If the projector is moved outside the lens's throw range, the image size changes|固定レンズ – このプロジェクターはこのレンズのみです。レンズの投写範囲外に移動すると画面サイズが変わります
+🔒 Fast optik|🔒 Fixed lens|🔒 固定レンズ
 Når optikken er låst, skifter den ikke optik, når du trækker i projektoren|When the lens is locked, it will not switch lens when you drag the projector|レンズを固定すると、プロジェクターをドラッグしてもレンズは切り替わりません
 Projektortyper til bedste løsning|Projector types for the best solution|最適解に使うプロジェクター種類
 Projektortyper|Projector types|プロジェクター種類

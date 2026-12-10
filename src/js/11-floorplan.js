@@ -189,4 +189,7 @@ function guardShift(old,nw){const keys=Object.keys(nw);const set=t=>keys.forEach
   set(1);if(calc().shOK)return true;
   let lo=0,hi=1;for(let i=0;i<14;i++){const m=(lo+hi)/2;set(m);if(calc().shOK)lo=m;else hi=m}set(lo);hit('shift');return false}
 /* Grænser for træk: afstand inden for optikkens zoom (Panasonic L-formel), højde inden for lens shift */
-function lensLimits(){const r=calc();let lo=Math.min(r.Lw,r.Lt),hi=Math.max(r.Lw,r.Lt);if(S.lockL){lo=hi=S.L}return {lo,hi,py:r.P.length?r.pyRange:null}}
+function lensLimits(){const r=calc();let lo=Math.min(r.Lw,r.Lt),hi=Math.max(r.Lw,r.Lt);
+  // kun én optik: projektoren kan trækkes over hele optikkens kast – billedstørrelsen følger med (fixedLink)
+  if(oneLens()&&!S.lockW){const a=distAt(r.row,r.row[4],0),b=distAt(r.row,r.row[5],r.fixed?0:1);lo=Math.min(lo,a,b);hi=Math.max(hi,a,b)}
+  if(S.lockL){lo=hi=S.L}return {lo,hi,py:r.P.length?r.pyRange:null}}

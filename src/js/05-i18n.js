@@ -19,7 +19,7 @@ const I18=(()=>{const L={en:1,ja:2},M={};
   const mo=new MutationObserver(ms=>{for(const m of ms){if(m.type==='characterData')doText(m.target);else if(m.type==='attributes')doAttr(m.target,m.attributeName);else m.addedNodes.forEach(walk)}});
   return {all(){document.documentElement.lang=S.lang;walk(document.body)},start(){mo.observe(document.body,{subtree:true,childList:true,characterData:true,attributes:true,attributeFilter:ATTRS})},tr}})();
 function render(){
-  syncPlan();blendAuto();constrain();LASTPY=S.py;LASTSB=S.sb;
+  syncPlan();blendAuto();fixedLink();constrain();if(fixedLink())constrain();LASTPY=S.py;LASTSB=S.sb;
   {const A={};if(hitOn('depth'))A.dist='→';if(hitOn('width')){A.cw='↔';A.cd='↔'}if(hitOn('height')){A.ch='↑';A.cd=A.cd||'↑';if(!A.cw)A.cw='↑'}if(hitOn('top'))A.sb='↑';if(hitOn('bsd'))A.bsd='→';
    ['dist','cw','ch','cd','sb','bsd'].forEach(id=>{const el=$('ha_'+id);el.hidden=!A[id];el.textContent=A[id]||'';el.title=A[id]?'Grænsen for rummet er nået':''})}
   const r=calc();TPI=tpInfo(r);
@@ -28,7 +28,9 @@ function render(){
   // Free Grid-projektoren kan have en model uden for boks 03's filter (kategori/lumen) – så vises den alligevel øverst i listen
   if(![...$('model').options].some(o=>+o.value===slotMI())){const m=MODELS[slotMI()],o=document.createElement('option');o.value=slotMI();o.textContent=m.m;$('model').prepend(o)}
   $('model').value=slotMI();$('lens').value=slotLI();{const o=$('lens').selectedOptions[0];if(o)$('lens').title=o.textContent}
-  {const lk=!!S.lockLens;$('lens').disabled=lk;$('lensLock3').setAttribute('aria-pressed',lk);$('lensLock3').title=lk?'Optikken er låst – klik for at låse op':'Lås optikken – så skifter appen den ikke automatisk'}$('aspect').value=S.ak;$('cat').value=S.cat;$('minLm').value=S.minLm;
+  // kun én optik (fast monteret): altid låst – kan ikke låses op; billedstørrelsen følger afstanden uden for optikkens kast (fixedLink)
+  {const one=M().L.length===1,lk=one||!!S.lockLens;$('lens').disabled=lk;$('lensLock3').setAttribute('aria-pressed',lk);$('lensLock3').disabled=one;$('lensLock3').classList.toggle('lk-fixed',one);
+   $('lensLock3').title=one?'Fast optik – projektoren har kun denne optik. Flyttes projektoren uden for optikkens kast, ændres billedstørrelsen':lk?'Optikken er låst – klik for at låse op':'Lås optikken – så skifter appen den ikke automatisk'}$('aspect').value=S.ak;$('cat').value=S.cat;$('minLm').value=S.minLm;
   // 3 decimaler (mm) som Panasonics Throw Distance Calculator
   set('dist',S.L.toFixed(3));set('cw',S.cw.toFixed(3));set('ch',r.CH.toFixed(3));set('cd',Math.round(Math.hypot(r.CW,r.CH)/IN));
   set('sb',S.sb.toFixed(3));if(CLAMP){$('dist').value=S.L.toFixed(3);$('cw').value=S.cw.toFixed(3);$('ch').value=r.CH.toFixed(3);$('cd').value=Math.round(Math.hypot(r.CW,r.CH)/IN);$('sb').value=S.sb.toFixed(3)}

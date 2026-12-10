@@ -27,6 +27,22 @@ function fitLens(keep){if(S.venue==='immersive'&&!keep&&S.immAdj){const A={};for
   if(!S.lockL){const lo=Math.min(r.Lw,r.Lt),hi=Math.max(r.Lw,r.Lt);let L=r.fixed||!keep?r.Lw:Math.max(lo,Math.min(hi,S.L));L=Math.min(L,Math.max(.2,DEPTH()-(r.outBack-S.L)));L=Math.max(.2,L);let q=Math.round(L*1000)/1000;if(q>hi)q=hi;if(q<lo)q=lo;S.L=q}  // ved grænsen: præcis TDC-værdi (vises afrundet til mm som i TDC)
   else{const dA=diagFor(r.row,S.L,0),dB=r.fixed?dA:diagFor(r.row,S.L,1);let D=keep?Math.max(Math.min(dA,dB),Math.min(Math.max(dA,dB),r.D)):dA;D=Math.max(r.row[4],Math.min(r.row[5],D));
     S.cw=Math.round(D*IN*r.aw/Math.hypot(r.aw,r.ah)*r.kx*1000)/1000}}
+/* projektor med kun én optik (fast monteret, fx VMZ/VMQ/CMZ50): optikken kan ikke skiftes. Flyttes projektoren uden for optikkens
+   kast for billedet, følger billedstørrelsen med (til optikkens grænse ved den nye afstand); ændres billedet (eller antal/format)
+   uden for kastet ved afstanden, følger afstanden med. Låst mål/afstand respekteres – så vises advarslen som hidtil. */
+let FXL=null;
+const oneLens=()=>S.venue!=='immersive'&&S.venue!=='golf'&&M().L.length===1;
+function fixedLink(){if(!oneLens()){FXL=null;return false}
+  const prev=FXL,key=S.mi+'|'+S.li+'|'+S.venue;let ch=false;
+  const r=calc(),Lmoved=prev&&prev.key===key&&Math.abs(S.L-prev.L)>1e-6;
+  if(!r.zoomOK){
+    const sizeFollows=()=>{const dA=diagFor(r.row,S.L,0),dB=r.fixed?dA:diagFor(r.row,S.L,1),lo=Math.min(dA,dB)*(r.dz?DZE_MIN:1),hi=Math.max(dA,dB);
+      let D=Math.max(lo,Math.min(hi,r.D));D=Math.max(r.row[4],Math.min(r.row[5],D));
+      S.cw=Math.round(D*IN*r.aw/Math.hypot(r.aw,r.ah)*r.kx*1000)/1000;ch=true};
+    const distFollows=()=>{const lo=Math.min(r.Lw,r.Lt),hi=r.fixed&&!r.dz?r.Lw:Math.max(r.Lw,r.Lt);
+      let q=Math.round(Math.max(lo,Math.min(hi,S.L))*1000)/1000;if(q>hi)q=hi;if(q<lo)q=lo;S.L=q;ch=true};
+    if(Lmoved&&!S.lockW)sizeFollows();else if(!S.lockL)distFollows();else if(!S.lockW)sizeFollows()}
+  FXL={key,L:S.L};return ch}
 // edge blend auto: færrest projektorer der dækker bredden (01) og målhøjden ved den valgte afstand
 let BAUTO=null;
 function blendAuto(){BAUTO=null;if(!S.blend||!S.bauto||S.venue==='immersive')return;const m=M(),ln=LN();let ai=aiFor(m);if(ai<0)ai=0;const row=ln[2][ai];if(!row)return;

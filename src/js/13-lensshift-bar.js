@@ -11,7 +11,7 @@ function drawShiftBar(r){const P=r.P,none=!P.length,blend=S.blend&&(r.N>1||r.R>1
   $('svMin').textContent=vr?pc(vr[0]):'–';$('svMax').textContent=vr?pc(vr[1]):'–';$('shMin').textContent=hr?pc(hr[0]):'–';$('shMax').textContent=hr?pc(hr[1]):'–';
   $('svVal').textContent=pc(r.sv);$('shVal').textContent=pc(r.sh);$('svVal').style.color=$('shVal').style.color=r.shOK?'':'var(--bad)';
   $('sv0').disabled=none||!vr;$('sh0').disabled=none||!hr||(S.plan.use&&S.plan.lock&&planActive());$('kv0').disabled=$('kh0').disabled=!(S.ks&&S.ks.on&&r.KL);
-  {const lk=!!S.lockLens;$('lensLock').setAttribute('aria-pressed',lk);$('lensLockTxt').textContent=lk?'🔒 Optik låst':'Lås optik';}
+  {const one=M().L.length===1,lk=one||!!S.lockLens;$('lensLock').setAttribute('aria-pressed',lk);$('lensLock').disabled=one;$('lensLockTxt').textContent=one?'🔒 Fast optik':lk?'🔒 Optik låst':'Lås optik';}
   {const KL=r.KL,on=!!(S.ks&&S.ks.on);$('ksBtn').disabled=!KL;$('ksBtn').setAttribute('aria-pressed',on&&!!KL);$('ksBtn').parentElement.classList.toggle('on',on&&!!KL);
    const dg=v=>(v>0?'+':'')+f2(v,v%1?1:0)+'°';
    if(KL){const cap=KL.cap,vh=Math.min(KL.vmax,cap-Math.abs(r.kh)),vl=Math.max(KL.vmin,-(cap-Math.abs(r.kh))),hh=Math.min(KL.h,cap-Math.abs(r.kv));
